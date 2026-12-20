@@ -1,8 +1,20 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#193849"><title>Fantasiegarage</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src data: blob:; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; connect-src data: blob:; font-src data:">
 <style>body{margin:0;overflow:hidden;background:#215362}#spiel{width:100vw;height:100dvh;display:block}#start{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 120%,#38bdaa,#165777 66%,#143955);color:white;display:grid;place-content:center;text-align:center;font:700 1.15rem system-ui;z-index:90}#start b{font:1000 clamp(32px,8vw,82px) 'Trebuchet MS',system-ui;color:#fff4c4;text-shadow:0 6px #ca5829,0 11px #173a53;letter-spacing:-.05em;transform:rotate(-3deg);margin-bottom:25px}#start strong{color:#ffdc6b}</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fantasiegarage">
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'})
+    .catch(error => console.warn('Offline-Start noch nicht verfügbar.', error))
+}
+</script>
 </head><body><canvas id="spiel"></canvas><div id="ui"></div><div id="start"><b>Fantasiegarage</b><span>Die Werkstatt wacht auf …</span></div>
 <script>addEventListener('error',e=>{let s=document.querySelector('#start span');if(s)s.textContent='Start fehlgeschlagen. Bitte in Chrome mit WebGL 2 öffnen. '+e.message})</script>
 

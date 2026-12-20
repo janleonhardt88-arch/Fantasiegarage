@@ -1,0 +1,19 @@
+{
+  "id": "/Fantasiegarage/",
+  "name": "Fantasiegarage",
+  "short_name": "Fantasiegarage",
+  "description": "Bau dein eigenes Fahrzeug und fahre durch den Wald oder die Badewanne.",
+  "lang": "de",
+  "start_url": "./index.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#165777",
+  "theme_color": "#193849",
+  "categories": ["games"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
