@@ -2,7 +2,7 @@
   "id": "/Fantasiegarage/",
   "name": "Fantasiegarage",
   "short_name": "Fantasiegarage",
-  "description": "Bau dein eigenes Fahrzeug und fahre durch den Wald oder die Badewanne.",
+  "description": "Bau ein Auto, ein Boot oder ein Flugzeug. Fahr durch den Wald und die Badewanne, tauch am Riff oder flieg über den Bauernhof.",
   "lang": "de",
   "start_url": "./index.html?app=1",
   "scope": "./",

@@ -6,7 +6,7 @@ const files = [
   ],
   [
     "manifest.webmanifest",
-    "sha256-Srj//pNcxaeECSkpvEHQjzCkcXxAzwxLOxSiSUOoUj0="
+    "sha256-MVZhxwL/+elUTGe5Abt5JGANJEytNmhrX5RXGpzVa18="
   ],
   [
     "icon-192.png",
