@@ -2,7 +2,7 @@
 const files = [
   [
     "index.html",
-    "sha256-ijaqCs6gTOT5qUW0BHjlzpUfABHfAUBtCN872kMtiXo="
+    "sha256-N9C11dg8Gu5gIJjtzGh9ZgZPExyR+5qYx0zyrvK3caQ="
   ],
   [
     "spiel.js",

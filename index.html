@@ -18,6 +18,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fantasiegarage">
 <script>
+// Android tablets may identify as Linux when Chrome uses desktop mode.
+if (document.fullscreenEnabled && matchMedia('(display-mode: browser)').matches &&
+    (/Android/i.test(navigator.userAgentData?.platform + ' ' + navigator.userAgent) ||
+     (/Linux/i.test(navigator.platform) && matchMedia('(pointer: coarse)').matches))) {
+  function firstTouch(event) {
+    if (!event.isTrusted || !event.isPrimary || event.pointerType !== 'touch') return
+    removeEventListener('pointerup', firstTouch, true)
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(() => {})
+    }
+  }
+  addEventListener('pointerup', firstTouch, true)
+}
 if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'})
     .catch(error => console.warn('Offline-Start noch nicht verfügbar.', error))
