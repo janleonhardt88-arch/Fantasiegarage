@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fantasiegarage · Neustart</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#16394c;color:#16394c;font:18px/1.45 system-ui;display:grid;place-items:center;min-height:100svh;padding:16px}
+main{width:min(100%,32rem);background:#fffaf0;border-radius:22px;padding:clamp(18px,4vw,36px)}
+strong{color:#176158}h1{font-size:1.55rem;margin:.3em 0}p{margin:.7em 0}
+input,button,a{font:inherit;border-radius:12px;padding:12px;display:block;width:100%;margin-top:10px;text-align:center}
+input{border:2px solid #637884}button,a{font-weight:bold;border:0;color:white;background:#176158;text-decoration:none}
+button{background:#a22c20}button:disabled{background:#dedbd5;color:#605c57}
+</style>
+<main>
+<strong>Fantasiegarage · Für Eltern</strong>
+<h1>Ganz von vorn anfangen</h1>
+<p id="status" role="status">Bitte öffne diese Seite direkt im selben Chrome-Profil wie das Spiel.</p>
+<section hidden>
+<p>Schließe zuerst alle offenen Spiel­fenster, auch die installierte App. Sonst kann der alte Spielstand zurückkehren.</p>
+<label for="confirm">Tippe <b>NEUSTART</b> zur Bestätigung ein.</label>
+<input id="confirm" autocomplete="off" spellcheck="false" autocapitalize="characters">
+<button type="button" disabled>Spielstand endgültig löschen</button>
+</section>
+<a href="./">Zurück zum Spiel</a>
+</main>
+<script>
+const key = 'fg.kino.1'
+const message = document.querySelector('#status')
+const panel = document.querySelector('section')
+const input = document.querySelector('input')
+const button = document.querySelector('button')
+const link = document.querySelector('a')
+function show(text) {
+  input.value = ''
+  button.disabled = true
+  panel.hidden = true
+  message.textContent = text
+}
+function blocked() { show('Kein Zugriff auf den Speicher. Bitte öffne die Seite im Chrome-Profil des Spiels.') }
+if (self === top) {
+  let original
+  window.addEventListener('pageshow', () => {
+    link.textContent = 'Zurück zum Spiel'
+    try {
+      original = localStorage.getItem(key)
+      if (original === null) return show('Hier ist kein Spielstand gespeichert. Prüfe, ob du das richtige Gerät und Chrome-Profil verwendest.')
+      show('Alle Fahrzeuge, Münzen, Bestzeiten und Einstellungen von Fantasiegarage in diesem Browser gehen unwiderruflich verloren.')
+      panel.hidden = false
+    } catch { blocked() }
+  })
+  input.oninput = () => { button.disabled = input.value.trim().toUpperCase() !== 'NEUSTART' }
+  button.onclick = () => {
+    if (panel.hidden || button.disabled || input.value.trim().toUpperCase() !== 'NEUSTART') return
+    try {
+      if (localStorage.getItem(key) !== original) return show('Der Spielstand hat sich geändert. Schließe das Spiel und lade diese Seite neu.')
+      localStorage.removeItem(key)
+      if (localStorage.getItem(key) !== null) return blocked()
+      show('Der Spielstand ist gelöscht. Die Fantasiegarage beginnt wieder mit der ersten Ankunft.')
+      link.textContent = 'Neu anfangen'
+    } catch { blocked() }
+  }
+}
+</script>
+</html>
