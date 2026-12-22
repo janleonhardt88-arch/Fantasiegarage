@@ -2,7 +2,7 @@
 const files = [
   [
     "index.html",
-    "sha256-Hl1mNGMcgFKMavVDbmQAg08H2HvUUkccoW7skcmQOAw="
+    "sha256-XqIHd6TiShYPX1iGLIwWmfFzlqd5BWHMqRXgGh+XZas="
   ],
   [
     "manifest.webmanifest",
