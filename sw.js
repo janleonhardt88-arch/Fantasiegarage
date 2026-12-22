@@ -2,7 +2,11 @@
 const files = [
   [
     "index.html",
-    "sha256-XqIHd6TiShYPX1iGLIwWmfFzlqd5BWHMqRXgGh+XZas="
+    "sha256-ijaqCs6gTOT5qUW0BHjlzpUfABHfAUBtCN872kMtiXo="
+  ],
+  [
+    "spiel.js",
+    "sha256-t7Z0x4miqOyyFhN7jJvmDwUR6r/3MYfTEz6va1Xmkus="
   ],
   [
     "manifest.webmanifest",
